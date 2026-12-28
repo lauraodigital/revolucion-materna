@@ -31,7 +31,7 @@
     <p class="abierto" id="abierto" hidden>¡Ya abrimos!</p>
     <p class="fecha" id="fecha">Abrimos el miércoles 30 de diciembre, 9:00 am, hora de Ciudad de México.</p>
     <p class="registradas" id="registradas">Sé de las primeras en entrar</p>
-    <p class="oferta"><strong>Registrarte es gratis</strong> El 30 también abre el reto UGC de 15 días, gratis.</p>
+    <p class="oferta"><strong>Registrarte es gratis</strong></p>
   </div>
 </section>
 <section class="formulario" aria-label="Formulario de la lista de espera">
@@ -64,7 +64,7 @@ function pintar() {
 }
 reloj = setInterval(pintar, 1000); pintar();
 // Muestra cuántas van. registradas.json lleva solo registros reales, sin contar pruebas.
-fetch('registradas.json?t=' + Date.now()).then(r => r.json()).then(({total}) => {
+fetch('https://raw.githubusercontent.com/lauraodigital/revolucion-materna/main/registradas.json').then(r => r.json()).then(({total}) => {
   if (total === 1) $('registradas').textContent = 'Ya se registró 1 mamá';
   if (total > 1) $('registradas').textContent = `Ya se registraron ${total} mamás`;
 }).catch(() => {});
