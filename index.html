@@ -65,8 +65,8 @@ function pintar() {
 reloj = setInterval(pintar, 1000); pintar();
 // Muestra cuántas van. registradas.json lleva solo registros reales, sin contar pruebas.
 fetch('https://raw.githubusercontent.com/lauraodigital/revolucion-materna/main/registradas.json').then(r => r.json()).then(({total}) => {
-  if (total === 1) $('registradas').textContent = 'Ya se registró 1 mamá';
-  if (total > 1) $('registradas').textContent = `Ya se registraron ${total} mamás`;
+  if (total === 1) $('registradas').textContent = 'Ya se registró 1 persona';
+  if (total > 1) $('registradas').textContent = `Ya se registraron ${total} personas`;
 }).catch(() => {});
 // Al registrarse, cambia el formulario por el mensaje de gracias.
 document.addEventListener('reach:form-submitted', e => {
