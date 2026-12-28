@@ -30,7 +30,7 @@
     </div>
     <p class="abierto" id="abierto" hidden>¡Ya abrimos!</p>
     <p class="fecha" id="fecha">Abrimos el miércoles 30 de diciembre, 9:00 am, hora de Ciudad de México.</p>
-    <p class="oferta" id="oferta"><strong>50 % en cuatro niveles</strong> solo hasta el 31 de diciembre a medianoche, hora de Ciudad de México.</p>
+    <p class="oferta"><strong>Registrarte es gratis</strong> El 30 también abre el reto UGC de 15 días, gratis.</p>
   </div>
 </section>
 <section class="formulario" aria-label="Formulario de la lista de espera">
@@ -62,8 +62,6 @@ function pintar() {
   $('m').textContent = dos(Math.floor(t / 60) % 60); $('s').textContent = dos(t % 60);
 }
 reloj = setInterval(pintar, 1000); pintar();
-// El aviso del 50 % se quita solo cuando termina la oferta.
-$('oferta').hidden = Date.now() >= new Date('2027-01-01T00:00:00-06:00');
 // Al registrarse, cambia el formulario por el mensaje de gracias.
 document.addEventListener('reach:form-submitted', e => {
   e.target.hidden = true; document.querySelector('.respaldo').hidden = true;
