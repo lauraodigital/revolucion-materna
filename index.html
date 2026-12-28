@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de espera | Revolución Materna</title>
+<meta name="description" content="Para mamás que quieren generar ingresos desde casa y seguir presentes. Abrimos el miércoles 30 de diciembre.">
+<meta property="og:title" content="Lista de espera | Revolución Materna">
+<meta property="og:description" content="Deja tu nombre y tu correo. El 30 te enteras primero.">
+<meta name="theme-color" content="#FFD3E6">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+<section>
+  <h1><i>#</i>Revolución <b>Materna</b></h1>
+  <p class="intro">Para mamás que quieren generar ingresos desde casa y seguir presentes.</p>
+  <div class="reloj">
+    <div class="cuenta" id="cuenta" role="timer" aria-label="Cuenta regresiva para la apertura" hidden>
+      <div><strong id="d">0</strong><span id="dt">días</span></div>
+      <div><strong id="h">00</strong><span>horas</span></div>
+      <div><strong id="m">00</strong><span>min</span></div>
+      <div><strong id="s">00</strong><span>seg</span></div>
+    </div>
+    <p class="abierto" id="abierto" hidden>¡Ya abrimos!</p>
+    <p class="fecha" id="fecha">Abrimos el miércoles 30 de diciembre, 9:00 am, hora de Ciudad de México.</p>
+  </div>
+</section>
+<section class="formulario" aria-label="Formulario de la lista de espera">
+  <div data-reach-form="fdcfcc51-eb1d-4332-88f5-5f35ce3fb0d3"></div>
+  <p class="respaldo">¿No ves el formulario? <a href="https://reach-forms.hostingerusercontent.com/form/fdcfcc51-eb1d-4332-88f5-5f35ce3fb0d3">Ábrelo aquí</a></p>
+</section>
+</main>
+<footer>Laura O. Digital · <a href="https://www.instagram.com/laurao.digital/">@laurao.digital</a></footer>
+<script>
+// Para cambiar la apertura: año-mes-díaThora. El -06:00 es la hora de Ciudad de México.
+const APERTURA = new Date('2026-12-30T09:00:00-06:00');
+const $ = id => document.getElementById(id), dos = n => String(n).padStart(2, '0');
+let reloj;
+function pintar() {
+  const t = Math.floor((APERTURA - Date.now()) / 1000);
+  const abierto = t <= 0;
+  $('cuenta').hidden = abierto; $('abierto').hidden = !abierto;
+  if (abierto) {
+    clearInterval(reloj);
+    $('fecha').textContent = 'Deja tu correo y te mando la información para entrar.';
+    return;
+  }
+  const dias = Math.floor(t / 86400); $("d").textContent = dias; $("dt").textContent = dias === 1 ? "día" : "días"; $('h').textContent = dos(Math.floor(t / 3600) % 24);
+  $('m').textContent = dos(Math.floor(t / 60) % 60); $('s').textContent = dos(t % 60);
+}
+reloj = setInterval(pintar, 1000); pintar();
+</script>
+<script src="https://cdn-reach.hostinger.com/js/embed.js"></script>
+</body></html>
