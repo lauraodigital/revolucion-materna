@@ -40,3 +40,4 @@ footer a{color:inherit}
 .respaldo{text-align:center;font-size:15px;margin-top:10px}.respaldo a{color:inherit}
 .cupos{display:inline-block;background:#fff;color:var(--fucsia);border:2px solid var(--fucsia);border-radius:99px;padding:6px 18px;margin-bottom:14px;font-weight:600;font-size:clamp(16px,4.6vw,21px);transform:rotate(-2deg)}
 .oferta{max-width:640px;margin-top:14px}.oferta strong{display:block;color:var(--fucsia);font:400 34px/1.1 var(--titulo)}@media(max-width:899px){.oferta{margin-inline:auto}}
+.registradas{margin-top:14px;color:var(--fucsia);font-weight:600;font-size:21px}

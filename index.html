@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
 <main>
@@ -30,6 +30,7 @@
     </div>
     <p class="abierto" id="abierto" hidden>¡Ya abrimos!</p>
     <p class="fecha" id="fecha">Abrimos el miércoles 30 de diciembre, 9:00 am, hora de Ciudad de México.</p>
+    <p class="registradas" id="registradas">Sé de las primeras en entrar</p>
     <p class="oferta"><strong>Registrarte es gratis</strong> El 30 también abre el reto UGC de 15 días, gratis.</p>
   </div>
 </section>
@@ -62,6 +63,11 @@ function pintar() {
   $('m').textContent = dos(Math.floor(t / 60) % 60); $('s').textContent = dos(t % 60);
 }
 reloj = setInterval(pintar, 1000); pintar();
+// Muestra cuántas van. registradas.json lleva solo registros reales, sin contar pruebas.
+fetch('registradas.json?t=' + Date.now()).then(r => r.json()).then(({total}) => {
+  if (total === 1) $('registradas').textContent = 'Ya se registró 1 mamá';
+  if (total > 1) $('registradas').textContent = `Ya se registraron ${total} mamás`;
+}).catch(() => {});
 // Al registrarse, cambia el formulario por el mensaje de gracias.
 document.addEventListener('reach:form-submitted', e => {
   e.target.hidden = true; document.querySelector('.respaldo').hidden = true;
