@@ -63,11 +63,6 @@ function pintar() {
   $('m').textContent = dos(Math.floor(t / 60) % 60); $('s').textContent = dos(t % 60);
 }
 reloj = setInterval(pintar, 1000); pintar();
-// Muestra cuántas van. registradas.json lleva solo registros reales, sin contar pruebas.
-fetch('https://raw.githubusercontent.com/lauraodigital/revolucion-materna/main/registradas.json').then(r => r.json()).then(({total}) => {
-  // Con menos de 20 se queda el texto "Sé de las primeras en entrar".
-  if (total >= 20) $('registradas').textContent = `Ya se registraron ${total} personas`;
-}).catch(() => {});
 // Al registrarse, cambia el formulario por el mensaje de gracias.
 document.addEventListener('reach:form-submitted', e => {
   e.target.hidden = true; document.querySelector('.respaldo').hidden = true;
